@@ -1,0 +1,19 @@
+# rate-limited-media-worker
+
+> Process ingested media under bounded concurrency and publish creator-ready delivery events.
+
+## What this repository proves
+
+User outcome: A compact ingestion-to-delivery worker with explicit acknowledgement order, bounded concurrency, and shared rate control.
+Use case: creator-media-delivery
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
+Language: python
+Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
+Canonical call: `InfraiQueue`
+
+Infrai capabilities used: queue.consume, queue.publish, queue.ack
+Runnable entry points: see README.md
+Verification sources: `tests/test_queue_worker.py`
+Docs: https://docs.infrai.cc
+Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt
